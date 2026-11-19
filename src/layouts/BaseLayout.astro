@@ -1,0 +1,114 @@
+---
+import type { Lang } from '../i18n/ui';
+import { useTranslations, getSwitchLanguageUrl } from '../i18n/utils';
+import { siteConfig } from '../data/siteConfig';
+import Header from '../components/core/Header.astro';
+import Footer from '../components/core/Footer.astro';
+import '../styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  lang: Lang;
+  alternateUrl?: string;
+  ogType?: 'website' | 'article';
+}
+
+const {
+  title,
+  description,
+  lang,
+  alternateUrl,
+  ogType = 'website',
+} = Astro.props;
+
+const t = useTranslations(lang);
+
+const pageTitle = title
+  ? `${title} | ${siteConfig.name}`
+  : `${siteConfig.name} — ${siteConfig.role[lang]}`;
+
+const pageDescription = description || siteConfig.headline[lang];
+
+const canonicalURL = new URL(
+  Astro.url.pathname,
+  Astro.site || 'https://baptiste-demoulin.github.io'
+);
+
+const targetLang: Lang = lang === 'fr' ? 'en' : 'fr';
+const computedAlternateUrl =
+  alternateUrl || getSwitchLanguageUrl(Astro.url, targetLang);
+
+const frPath = lang === 'fr' ? Astro.url.pathname : computedAlternateUrl;
+const enPath = lang === 'en' ? Astro.url.pathname : computedAlternateUrl;
+const frUrl = new URL(
+  frPath,
+  Astro.site || 'https://baptiste-demoulin.github.io'
+).href;
+const enUrl = new URL(
+  enPath,
+  Astro.site || 'https://baptiste-demoulin.github.io'
+).href;
+---
+
+<!doctype html>
+<html lang={lang} class="h-full scroll-smooth">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="generator" content={Astro.generator} />
+
+    <!-- SEO Essentiel -->
+    <title>{pageTitle}</title>
+    <meta name="description" content={pageDescription} />
+    <meta name="author" content={siteConfig.name} />
+    <link rel="canonical" href={canonicalURL.href} />
+
+    <!-- i18n & Hreflang SEO -->
+    <link rel="alternate" hreflang="fr" href={frUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={frUrl} />
+
+    <!-- Open Graph (LinkedIn, Facebook, Discord) -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={pageDescription} />
+    <meta property="og:url" content={canonicalURL.href} />
+    <meta property="og:site_name" content={siteConfig.name} />
+    <meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_US'} />
+    <meta
+      property="og:locale:alternate"
+      content={lang === 'fr' ? 'en_US' : 'fr_FR'}
+    />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={pageDescription} />
+
+    <!-- Couleurs système d'exploitation mobile -->
+    <meta name="theme-color" content="#FFFFFF" />
+  </head>
+  <body class="min-h-full flex flex-col bg-zinc-50/50 text-zinc-900 selection:bg-blue-100 selection:text-blue-900">
+    <!-- Lien d'évitement clavier pour l'accessibilité -->
+    <a href="#main-content" class="skip-link">
+      {t('nav.skipToContent')}
+    </a>
+
+    <!-- En-tête globale fixe -->
+    <Header
+      lang={lang}
+      currentPath={Astro.url.pathname}
+      alternateUrl={computedAlternateUrl}
+    />
+
+    <!-- Conteneur principal -->
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <!-- Pied de page -->
+    <Footer lang={lang} />
+  </body>
+</html>

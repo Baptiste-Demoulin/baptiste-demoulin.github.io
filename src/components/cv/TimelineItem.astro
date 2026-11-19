@@ -1,0 +1,69 @@
+---
+interface Props {
+  period: string;
+  title: string;
+  organization: string;
+  location: string;
+  honors?: string;
+  description?: string | string[];
+  skills?: string[];
+}
+
+const { period, title, organization, location, honors, description, skills } =
+  Astro.props;
+
+const descriptions = Array.isArray(description)
+  ? description
+  : description
+    ? [description]
+    : [];
+---
+
+<div class="relative pl-6 sm:pl-8 pb-8 last:pb-0 border-l border-zinc-200">
+  <!-- Puce chronologique -->
+  <div
+    class="absolute -left-[5px] top-1.5 w-2.5 h-2.5 rounded-full bg-blue-700 ring-4 ring-white"
+    aria-hidden="true"
+  ></div>
+
+  <!-- Métadonnées & Période -->
+  <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 mb-1">
+    <h3 class="text-base font-bold text-zinc-900 tracking-tight">{title}</h3>
+    <span class="font-mono text-xs text-zinc-500 shrink-0">{period}</span>
+  </div>
+
+  <!-- Organisation & Localisation -->
+  <div class="flex flex-wrap items-center gap-2 text-xs text-zinc-600 mb-2 font-mono">
+    <span class="font-semibold text-zinc-800">{organization}</span>
+    <span>•</span>
+    <span>{location}</span>
+    {honors && (
+      <>
+        <span>•</span>
+        <span class="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200">
+          {honors}
+        </span>
+      </>
+    )}
+  </div>
+
+  <!-- Descriptif / Missions -->
+  {descriptions.length > 0 && (
+    <ul class="mt-2 space-y-1.5 text-xs text-zinc-600 leading-relaxed list-disc list-outside pl-4 marker:text-zinc-400">
+      {descriptions.map((desc) => (
+        <li>{desc}</li>
+      ))}
+    </ul>
+  )}
+
+  <!-- Compétences / Mots-clés associés -->
+  {skills && skills.length > 0 && (
+    <div class="mt-3 flex flex-wrap gap-1.5">
+      {skills.map((skill) => (
+        <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono bg-zinc-100 text-zinc-600 border border-zinc-200/80">
+          {skill}
+        </span>
+      ))}
+    </div>
+  )}
+</div>

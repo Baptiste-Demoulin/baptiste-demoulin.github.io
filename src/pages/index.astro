@@ -1,0 +1,55 @@
+---
+// Redirection racine vers la version française par défaut (/fr/)
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Baptiste Demoulin — Ingénieur Industriel (Automatisation)</title>
+    <meta
+      name="description"
+      content="Portfolio et CV de Baptiste Demoulin, futur ingénieur en automatisation et systèmes embarqués."
+    />
+    <link rel="canonical" href="https://baptiste-demoulin.github.io/fr/" />
+    <meta http-equiv="refresh" content="0;url=/fr/" />
+    <script is:inline>
+      // Détection de langue douce côté client
+      try {
+        const userLang = navigator.language || navigator.userLanguage || '';
+        if (userLang.startsWith('en')) {
+          window.location.replace('/en/');
+        } else {
+          window.location.replace('/fr/');
+        }
+      } catch (e) {
+        window.location.replace('/fr/');
+      }
+    </script>
+  </head>
+  <body style="font-family: system-ui, sans-serif; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; background: #fafafa; color: #111827;">
+    <div style="text-align: center; padding: 2rem;">
+      <h1 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;">
+        Redirection en cours...
+      </h1>
+      <p style="font-size: 0.875rem; color: #4b5563; margin-bottom: 1rem;">
+        Si vous n'êtes pas redirigé automatiquement :
+      </p>
+      <div style="display: flex; gap: 1rem; justify-content: center;">
+        <a
+          href="/fr/"
+          style="color: #1d4ed8; text-decoration: underline; font-weight: 500;"
+        >
+          Version Française (FR)
+        </a>
+        <a
+          href="/en/"
+          style="color: #1d4ed8; text-decoration: underline; font-weight: 500;"
+        >
+          English Version (EN)
+        </a>
+      </div>
+    </div>
+  </body>
+</html>

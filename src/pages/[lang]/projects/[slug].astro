@@ -1,0 +1,50 @@
+---
+import { getCollection, render } from 'astro:content';
+import ProjectLayout from '../../../layouts/ProjectLayout.astro';
+import type { Lang } from '../../../i18n/ui';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+
+  return projects.map((entry) => {
+    const slugParts = entry.id.replace(/\.mdx?$/, '').split('/');
+    const lang = (entry.data.lang || slugParts[0]) as Lang;
+    const slug =
+      slugParts.length > 1 ? slugParts.slice(1).join('/') : slugParts[0];
+
+    // Vérifier si une traduction correspondante existe dans l'autre langue
+    const altLang = lang === 'fr' ? 'en' : 'fr';
+    const hasAlt = projects.some(
+      (p) => p.id.replace(/\.mdx?$/, '') === `${altLang}/${slug}`
+    );
+    const alternateUrl = hasAlt
+      ? `/${altLang}/projects/${slug}/`
+      : `/${altLang}/projects/`;
+
+    return {
+      params: { lang, slug },
+      props: { entry, alternateUrl },
+    };
+  });
+}
+
+const { entry, alternateUrl } = Astro.props;
+const { lang } = Astro.params as { lang: Lang; slug: string };
+const { Content } = await render(entry);
+---
+
+<ProjectLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  date={entry.data.date}
+  year={entry.data.year}
+  status={entry.data.status}
+  role={entry.data.role}
+  tags={entry.data.tags}
+  category={entry.data.category}
+  lang={lang}
+  githubUrl={entry.data.githubUrl}
+  alternateUrl={alternateUrl}
+>
+  <Content />
+</ProjectLayout>

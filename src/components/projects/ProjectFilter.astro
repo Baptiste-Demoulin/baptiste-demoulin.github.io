@@ -1,0 +1,93 @@
+---
+import type { Lang } from '../../i18n/ui';
+import { useTranslations } from '../../i18n/utils';
+
+interface Props {
+  lang: Lang;
+  categories: { id: string; label: string }[];
+}
+
+const { lang, categories } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<div
+  class="mb-8 flex flex-wrap items-center gap-2"
+  role="toolbar"
+  aria-label={t('projects.filterLabel')}
+>
+  <span class="text-xs font-mono text-zinc-500 mr-1 hidden sm:inline">
+    {t('projects.filterLabel')}
+  </span>
+  <button
+    type="button"
+    class="filter-btn active px-3 py-1.5 text-xs font-mono rounded-md border border-blue-600 bg-blue-50 text-blue-800 font-semibold transition-colors cursor-pointer"
+    data-filter="all"
+    aria-pressed="true"
+  >
+    {t('projects.category.all')}
+  </button>
+  {categories.map((cat) => (
+    <button
+      type="button"
+      class="filter-btn px-3 py-1.5 text-xs font-mono rounded-md border border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-50 hover:text-zinc-900 transition-colors cursor-pointer"
+      data-filter={cat.id}
+      aria-pressed="false"
+    >
+      {cat.label}
+    </button>
+  ))}
+</div>
+
+<script>
+  function setupProjectFilters() {
+    const filterButtons =
+      document.querySelectorAll<HTMLButtonElement>('.filter-btn');
+    const projectCards =
+      document.querySelectorAll<HTMLElement>('[data-category]');
+
+    if (!filterButtons.length || !projectCards.length) return;
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selectedFilter = btn.getAttribute('data-filter') || 'all';
+
+        // Mise à jour de l'état visuel et accessible des boutons
+        filterButtons.forEach((b) => {
+          const isActive = b === btn;
+          b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+          if (isActive) {
+            b.classList.add(
+              'border-blue-600',
+              'bg-blue-50',
+              'text-blue-800',
+              'font-semibold'
+            );
+            b.classList.remove('border-zinc-200', 'bg-white', 'text-zinc-600');
+          } else {
+            b.classList.remove(
+              'border-blue-600',
+              'bg-blue-50',
+              'text-blue-800',
+              'font-semibold'
+            );
+            b.classList.add('border-zinc-200', 'bg-white', 'text-zinc-600');
+          }
+        });
+
+        // Filtrage des cartes
+        projectCards.forEach((card) => {
+          const category = card.getAttribute('data-category');
+          if (selectedFilter === 'all' || category === selectedFilter) {
+            card.style.display = '';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  }
+
+  setupProjectFilters();
+  document.addEventListener('astro:page-load', setupProjectFilters);
+</script>

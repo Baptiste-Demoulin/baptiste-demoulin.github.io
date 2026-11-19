@@ -1,0 +1,82 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import ProjectCard from '../../../components/projects/ProjectCard.astro';
+import ProjectFilter from '../../../components/projects/ProjectFilter.astro';
+import type { Lang } from '../../../i18n/ui';
+import { useTranslations } from '../../../i18n/utils';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'fr' } }, { params: { lang: 'en' } }];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const t = useTranslations(lang);
+
+// Récupération de tous les projets de la langue courante
+const allProjects = await getCollection('projects', (entry) =>
+  entry.id.startsWith(`${lang}/`)
+);
+
+// Tri par priorité d'affichage puis par année
+const sortedProjects = allProjects.sort((a, b) => {
+  if (a.data.order !== b.data.order) {
+    return a.data.order - b.data.order;
+  }
+  return b.data.year - a.data.year;
+});
+
+const filterCategories = [
+  { id: 'embedded', label: t('projects.category.embedded') },
+  { id: 'robotics', label: t('projects.category.robotics') },
+  { id: 'automation', label: t('projects.category.automation') },
+  { id: 'mechanical', label: t('projects.category.mechanical') },
+];
+---
+
+<BaseLayout
+  lang={lang}
+  title={t('projects.title')}
+  description={t('projects.subtitle')}
+>
+  <div class="mx-auto max-w-5xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
+    <!-- En-tête de page -->
+    <header class="mb-10 max-w-3xl">
+      <span class="text-xs font-mono uppercase tracking-wider text-blue-700 font-semibold">
+        Engineering Projects
+      </span>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900 mt-1">
+        {t('projects.title')}
+      </h1>
+      <p class="text-base text-zinc-600 mt-2 leading-relaxed">
+        {t('projects.subtitle')}
+      </p>
+    </header>
+
+    <!-- Filtre par catégorie -->
+    <ProjectFilter lang={lang} categories={filterCategories} />
+
+    <!-- Liste des projets -->
+    <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      {sortedProjects.map((project) => {
+        const slugParts = project.id.replace(/\.mdx?$/, '').split('/');
+        const slug =
+          slugParts.length > 1 ? slugParts.slice(1).join('/') : slugParts[0];
+
+        return (
+          <ProjectCard
+            title={project.data.title}
+            description={project.data.description}
+            slug={slug}
+            year={project.data.year}
+            status={project.data.status}
+            tags={project.data.tags}
+            category={project.data.category}
+            lang={lang}
+            featured={project.data.featured}
+          />
+        );
+      })}
+    </div>
+  </div>
+</BaseLayout>

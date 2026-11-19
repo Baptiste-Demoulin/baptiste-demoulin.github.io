@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/ui/Button.astro';
+import { siteConfig } from '../data/siteConfig';
+---
+
+<BaseLayout
+  lang="fr"
+  title="404 — Page non trouvée"
+  description="La ressource d'ingénierie demandée n'existe pas ou a été déplacée."
+>
+  <div class="mx-auto max-w-2xl px-4 py-24 sm:py-32 text-center">
+    <span class="font-mono text-sm font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
+      ERREUR 404 • NOT FOUND
+    </span>
+
+    <h1 class="mt-6 text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900">
+      Page ou ressource introuvable
+    </h1>
+
+    <p class="mt-4 text-base text-zinc-600 leading-relaxed max-w-md mx-auto">
+      La note technique ou la page demandée n’existe pas, a été renommée ou a
+      été déplacée.
+    </p>
+
+    <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+      <Button href="/fr/" variant="primary" size="md">
+        <span>← Retour à l'accueil (FR)</span>
+      </Button>
+      <Button href="/en/" variant="outline" size="md">
+        <span>Homepage (EN)</span>
+      </Button>
+    </div>
+
+    <div class="mt-12 pt-8 border-t border-zinc-200 text-xs font-mono text-zinc-400">
+      Contact direct : {siteConfig.contact.email}
+    </div>
+  </div>
+</BaseLayout>

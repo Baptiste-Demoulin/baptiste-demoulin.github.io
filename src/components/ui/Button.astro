@@ -1,0 +1,79 @@
+---
+interface Props {
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost';
+  size?: 'sm' | 'md' | 'lg';
+  href?: string;
+  target?: string;
+  rel?: string;
+  download?: boolean | string;
+  type?: 'button' | 'submit' | 'reset';
+  class?: string;
+  id?: string;
+  'aria-label'?: string;
+}
+
+const {
+  variant = 'primary',
+  size = 'md',
+  href,
+  target,
+  rel,
+  download,
+  type = 'button',
+  class: className = '',
+  id,
+  'aria-label': ariaLabel,
+} = Astro.props;
+
+const baseStyles =
+  'inline-flex items-center justify-center gap-2 font-medium transition-all duration-150 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none cursor-pointer text-center';
+
+const sizeStyles = {
+  sm: 'px-3 py-1.5 text-xs font-mono',
+  md: 'px-4 py-2 text-sm',
+  lg: 'px-5 py-2.5 text-base',
+};
+
+const variantStyles = {
+  primary:
+    'bg-blue-700 hover:bg-blue-800 text-white shadow-xs border border-blue-800',
+  secondary:
+    'bg-zinc-100 hover:bg-zinc-200 text-zinc-900 border border-zinc-200 shadow-xs',
+  outline:
+    'bg-white hover:bg-zinc-50 text-zinc-800 border border-zinc-300 shadow-xs',
+  ghost: 'bg-transparent hover:bg-zinc-100 text-zinc-700 hover:text-zinc-900',
+};
+---
+
+{href ? (
+  <a
+    href={href}
+    target={target}
+    rel={target === '_blank' && !rel ? 'noopener noreferrer' : rel}
+    download={download}
+    id={id}
+    aria-label={ariaLabel}
+    class:list={[
+      baseStyles,
+      sizeStyles[size],
+      variantStyles[variant],
+      className,
+    ]}
+  >
+    <slot />
+  </a>
+) : (
+  <button
+    type={type}
+    id={id}
+    aria-label={ariaLabel}
+    class:list={[
+      baseStyles,
+      sizeStyles[size],
+      variantStyles[variant],
+      className,
+    ]}
+  >
+    <slot />
+  </button>
+)}

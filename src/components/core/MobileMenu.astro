@@ -1,0 +1,188 @@
+---
+import type { Lang } from '../../i18n/ui';
+import { useTranslations, getLocalizedPath } from '../../i18n/utils';
+import { siteConfig } from '../../data/siteConfig';
+
+interface Props {
+  lang: Lang;
+  currentPath: string;
+}
+
+const { lang, currentPath } = Astro.props;
+const t = useTranslations(lang);
+
+const navLinks = [
+  { href: getLocalizedPath('', lang), label: t('nav.home') },
+  { href: getLocalizedPath('projects', lang), label: t('nav.projects') },
+  { href: getLocalizedPath('cv', lang), label: t('nav.cv') },
+  { href: getLocalizedPath('contact', lang), label: t('nav.contact') },
+];
+
+const cvPath = lang === 'fr' ? siteConfig.cv.fr.path : siteConfig.cv.en.path;
+---
+
+<div
+  id="mobile-menu"
+  class="fixed inset-0 z-50 bg-zinc-950/40 backdrop-blur-xs transition-opacity duration-200 hidden opacity-0"
+  aria-hidden="true"
+>
+  <div
+    id="mobile-menu-panel"
+    class="fixed right-0 top-0 bottom-0 w-full max-w-xs bg-white shadow-xl flex flex-col p-6 transition-transform duration-200 translate-x-full border-l border-zinc-200"
+    role="dialog"
+    aria-modal="true"
+    aria-label={t('nav.menu')}
+  >
+    <div class="flex items-center justify-between pb-6 border-b border-zinc-100">
+      <div>
+        <span class="font-semibold text-zinc-900 text-sm tracking-tight">
+          {siteConfig.name}
+        </span>
+        <p class="text-xs text-zinc-500 font-mono">Ingénieur Automaticien</p>
+      </div>
+      <button
+        type="button"
+        id="close-mobile-menu"
+        class="p-2 text-zinc-500 hover:text-zinc-900 rounded-md hover:bg-zinc-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 cursor-pointer"
+        aria-label={t('nav.close')}
+      >
+        <svg
+          class="w-5 h-5"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M6 18L18 6M6 6l12 12"
+          />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="flex-1 py-6 flex flex-col gap-1">
+      {navLinks.map((link) => {
+        const isActive =
+          currentPath === link.href ||
+          (link.href !== `/${lang}/` && currentPath.startsWith(link.href));
+        return (
+          <a
+            href={link.href}
+            class:list={[
+              'px-4 py-2.5 text-base font-medium rounded-md transition-colors',
+              isActive
+                ? 'bg-blue-50 text-blue-800 font-semibold border-l-2 border-blue-600'
+                : 'text-zinc-700 hover:text-zinc-900 hover:bg-zinc-50',
+            ]}
+            aria-current={isActive ? 'page' : undefined}
+          >
+            {link.label}
+          </a>
+        );
+      })}
+    </nav>
+
+    <div class="pt-6 border-t border-zinc-100 flex flex-col gap-3">
+      <a
+        href={cvPath}
+        download
+        class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 bg-blue-700 hover:bg-blue-800 text-white rounded-md font-medium text-sm transition-colors text-center shadow-xs"
+      >
+        <svg
+          class="w-4 h-4"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke="currentColor"
+          stroke-width="2"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
+          />
+        </svg>
+        {t('action.downloadCvShort')}
+      </a>
+
+      <div class="flex items-center justify-between text-xs text-zinc-500 pt-2 font-mono">
+        <span>Langue :</span>
+        <div class="inline-flex rounded-md border border-zinc-200 bg-zinc-50 p-0.5">
+          <a
+            href={lang === 'fr' ? '#' : '/fr/'}
+            class:list={[
+              'px-2 py-0.5 rounded text-xs font-semibold',
+              lang === 'fr'
+                ? 'bg-white text-blue-700 shadow-xs'
+                : 'text-zinc-600 hover:text-zinc-900',
+            ]}
+          >
+            FR
+          </a>
+          <a
+            href={lang === 'en' ? '#' : '/en/'}
+            class:list={[
+              'px-2 py-0.5 rounded text-xs font-semibold',
+              lang === 'en'
+                ? 'bg-white text-blue-700 shadow-xs'
+                : 'text-zinc-600 hover:text-zinc-900',
+            ]}
+          >
+            EN
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function setupMobileMenu() {
+    const openBtn = document.getElementById('open-mobile-menu');
+    const closeBtn = document.getElementById('close-mobile-menu');
+    const menu = document.getElementById('mobile-menu');
+    const panel = document.getElementById('mobile-menu-panel');
+
+    if (!openBtn || !closeBtn || !menu || !panel) return;
+
+    function openMenu() {
+      menu?.classList.remove('hidden');
+      setTimeout(() => {
+        menu?.classList.remove('opacity-0');
+        menu?.classList.add('opacity-100');
+        panel?.classList.remove('translate-x-full');
+      }, 10);
+      document.body.style.overflow = 'hidden';
+      openBtn?.setAttribute('aria-expanded', 'true');
+      menu?.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeMenu() {
+      menu?.classList.remove('opacity-100');
+      menu?.classList.add('opacity-0');
+      panel?.classList.add('translate-x-full');
+      setTimeout(() => {
+        menu?.classList.add('hidden');
+      }, 200);
+      document.body.style.overflow = '';
+      openBtn?.setAttribute('aria-expanded', 'false');
+      menu?.setAttribute('aria-hidden', 'true');
+    }
+
+    openBtn.addEventListener('click', openMenu);
+    closeBtn.addEventListener('click', closeMenu);
+    menu.addEventListener('click', (e) => {
+      if (e.target === menu) closeMenu();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !menu.classList.contains('hidden')) {
+        closeMenu();
+      }
+    });
+  }
+
+  setupMobileMenu();
+  document.addEventListener('astro:page-load', setupMobileMenu);
+</script>

@@ -1,0 +1,128 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Hero from '../../components/home/Hero.astro';
+import FeaturedProjects from '../../components/home/FeaturedProjects.astro';
+import SkillsGrid from '../../components/home/SkillsGrid.astro';
+import Button from '../../components/ui/Button.astro';
+import CopyEmail from '../../components/ui/CopyEmail.astro';
+import type { Lang } from '../../i18n/ui';
+import { useTranslations, getLocalizedPath } from '../../i18n/utils';
+import { siteConfig } from '../../data/siteConfig';
+
+export function getStaticPaths() {
+  return [{ params: { lang: 'fr' } }, { params: { lang: 'en' } }];
+}
+
+const { lang } = Astro.params as { lang: Lang };
+const t = useTranslations(lang);
+
+// Récupération des projets phares de la langue active
+const allProjects = await getCollection('projects', (entry) =>
+  entry.id.startsWith(`${lang}/`)
+);
+
+const featuredProjects = allProjects
+  .filter((p) => p.data.featured)
+  .sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout
+  lang={lang}
+  title={lang === 'fr' ? 'Accueil' : 'Home'}
+  description={siteConfig.headline[lang]}
+>
+  <!-- Section Hero -->
+  <Hero lang={lang} />
+
+  <!-- Section Projets Phares -->
+  <FeaturedProjects lang={lang} projects={featuredProjects} />
+
+  <!-- Grille de compétences techniques -->
+  <SkillsGrid lang={lang} />
+
+  <!-- Section d'appel à contact / Échange rapide -->
+  <section
+    class="border-t border-zinc-200 bg-white py-16 sm:py-20"
+    aria-labelledby="cta-contact-title"
+  >
+    <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+      <div class="rounded-xl border border-zinc-200 bg-zinc-50 p-6 sm:p-10 flex flex-col md:flex-row md:items-center justify-between gap-8">
+        <div class="max-w-xl">
+          <span class="text-xs font-mono uppercase tracking-wider text-blue-700 font-semibold">
+            {t('contact.availabilityBoxTitle')}
+          </span>
+          <h2
+            id="cta-contact-title"
+            class="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 mt-1"
+          >
+            {lang === 'fr'
+              ? 'Un projet d’ingénierie ou une opportunité de stage ?'
+              : 'An engineering challenge or internship opening?'}
+          </h2>
+          <p class="text-sm text-zinc-600 mt-2 leading-relaxed">
+            {siteConfig.availability[lang]}
+          </p>
+
+          <div class="mt-6">
+            <CopyEmail
+              email={siteConfig.contact.email}
+              copyLabel={t('action.copyEmail')}
+              copiedLabel={t('action.emailCopied')}
+            />
+          </div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row md:flex-col gap-3 shrink-0">
+          <Button
+            href={getLocalizedPath('contact', lang)}
+            variant="primary"
+            size="md"
+          >
+            <span>
+              {lang === 'fr'
+                ? 'Accéder à la page contact'
+                : 'Go to contact page'}
+            </span>
+            <svg
+              class="w-4 h-4"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M14 5l7 7m0 0l-7 7m7-7H3"
+              />
+            </svg>
+          </Button>
+
+          <Button
+            href={siteConfig.contact.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            variant="outline"
+            size="md"
+          >
+            <span>LinkedIn Profile</span>
+            <svg
+              class="w-4 h-4 text-zinc-400"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
+              />
+            </svg>
+          </Button>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
