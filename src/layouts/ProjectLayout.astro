@@ -112,7 +112,7 @@ const categoryLabels: Record<string, string> = {
       <!-- Fiche Technique / Métadonnées d'Ingénierie -->
       <div class="mt-8 rounded-lg border border-zinc-200 bg-white p-5 sm:p-6 shadow-xs">
         <h2 class="text-xs font-mono uppercase tracking-wider text-zinc-400 font-semibold mb-4 pb-2 border-b border-zinc-100">
-          Fiche Technique Spécifique
+          {t('project.meta.specSheetTitle')}
         </h2>
         <dl class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-y-4 gap-x-6 text-xs">
           <div>
@@ -143,7 +143,9 @@ const categoryLabels: Record<string, string> = {
           </div>
           {githubUrl && (
             <div class="sm:col-span-2 lg:col-span-3 pt-2 border-t border-zinc-100 flex items-center justify-between">
-              <span class="font-mono text-zinc-400">Dépôt open-source :</span>
+              <span class="font-mono text-zinc-400">
+                {t('project.meta.repoLabel')}
+              </span>
               <a
                 href={githubUrl}
                 target="_blank"
@@ -202,7 +204,7 @@ const categoryLabels: Record<string, string> = {
         href="#main-content"
         class="inline-flex items-center gap-1.5 text-xs font-mono text-zinc-500 hover:text-blue-700 transition-colors"
       >
-        <span>Haut de page ↑</span>
+        <span>{t('project.backToTop')}</span>
       </a>
     </footer>
   </div>

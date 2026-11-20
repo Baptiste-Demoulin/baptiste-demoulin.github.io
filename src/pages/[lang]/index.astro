@@ -39,7 +39,7 @@ const featuredProjects = allProjects
   <FeaturedProjects lang={lang} projects={featuredProjects} />
 
   <!-- Grille de compétences techniques -->
-  <SkillsGrid lang={lang} />
+  <SkillsGrid lang={lang} showCvLink={true} />
 
   <!-- Section d'appel à contact / Échange rapide -->
   <section
@@ -56,9 +56,7 @@ const featuredProjects = allProjects
             id="cta-contact-title"
             class="text-xl sm:text-2xl font-bold tracking-tight text-zinc-900 mt-1"
           >
-            {lang === 'fr'
-              ? 'Un projet d’ingénierie ou une opportunité de stage ?'
-              : 'An engineering challenge or internship opening?'}
+            {t('home.ctaQuestion')}
           </h2>
           <p class="text-sm text-zinc-600 mt-2 leading-relaxed">
             {siteConfig.availability[lang]}
@@ -79,11 +77,7 @@ const featuredProjects = allProjects
             variant="primary"
             size="md"
           >
-            <span>
-              {lang === 'fr'
-                ? 'Accéder à la page contact'
-                : 'Go to contact page'}
-            </span>
+            <span>{t('home.ctaContactBtn')}</span>
             <svg
               class="w-4 h-4"
               fill="none"
