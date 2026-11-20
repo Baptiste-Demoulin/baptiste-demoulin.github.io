@@ -28,7 +28,7 @@ export interface ExperienceItem {
     fr: string[];
     en: string[];
   };
-  skills: string[];
+  skills?: string[];
 }
 
 export interface CertificationItem {
@@ -68,51 +68,64 @@ export const educationData: EducationItem[] = [
   {
     period: '2026 — 2028',
     degree: {
-      fr: 'Master Ingénieur Industriel — Spécialisation Automatisation',
+      fr: 'Master en Sciences de l’ingénieur industriel — Orientation Automatisation',
       en: 'Master of Science in Industrial Engineering — Automation Track',
     },
-    institution: 'ECAM Bruxelles',
+    institution: 'ECAM Brussels Engineering School',
     location: 'Bruxelles, Belgique',
     description: {
-      fr: 'Approfondissement en commande multivariable, automates programmables, régulation industrielle avancée, réseaux de terrain et robotique.',
-      en: 'Advanced study in multivariable control, PLCs, industrial process regulation, fieldbuses, and robotics.',
+      fr: 'Formation avancée en commande industrielle, régulation des processus, automates programmables, électronique de puissance et robotique.',
+      en: 'Advanced coursework in industrial process control, PLC programming, power electronics, regulation systems, and robotics.',
     },
   },
   {
     period: 'Automne 2026',
     degree: {
-      fr: 'Échange Universitaire — Génie Électrique & Génie Informatique',
-      en: 'Academic Exchange — Electrical & Computer Engineering',
+      fr: 'Maîtrise en génie électrique — Échange académique d’un quadrimestre',
+      en: 'Academic Exchange Program — Electrical Engineering',
     },
     institution: 'Université Laval',
     location: 'Québec (QC), Canada',
     description: {
-      fr: 'Programme d’immersion académique orienté systèmes embarqués temps réel, traitement de signal et vision numérique.',
-      en: 'Exchange semester focused on real-time embedded systems, digital signal processing, and computer vision.',
+      fr: 'Cours suivis : Commande industrielle, Électronique de puissance, Apprentissage automatique, Algèbre linéaire, Opérations et logistique.',
+      en: 'Coursework: Industrial Control Systems, Power Electronics, Machine Learning, Linear Algebra, Operations & Logistics.',
     },
   },
   {
     period: '2023 — 2026',
     degree: {
-      fr: 'Bachelier Ingénieur Industriel — Option Électromécanique',
+      fr: 'Bachelier en Sciences de l’ingénieur industriel — Option Électromécanique',
       en: 'Bachelor of Science in Industrial Engineering — Electromechanics Track',
     },
-    institution: 'ECAM Bruxelles',
+    institution: 'ECAM Brussels Engineering School',
     location: 'Bruxelles, Belgique',
     honors: {
       fr: 'Mention Grande Distinction',
-      en: 'Graduated with High Honors (Grande Distinction)',
+      en: 'Graduated with Highest Honors (Grande Distinction)',
     },
     description: {
-      fr: 'Fondations solides en mécanique, électricité industrielle, électronique de puissance, thermodynamique et automatique.',
-      en: 'Strong foundations in mechanics, industrial power, electronics, thermodynamics, and classical control systems.',
+      fr: 'Fondations rigoureuses en mécanique, électricité industrielle, thermodynamique, automatique et science des matériaux.',
+      en: 'Strong foundations in mechanical systems, industrial electricity, thermodynamics, control engineering, and materials science.',
+    },
+  },
+  {
+    period: '2022 — 2023',
+    degree: {
+      fr: 'Année d’immersion linguistique & technique (Grade 12)',
+      en: 'Academic & Technical Exchange (Grade 12) — Full Immersion',
+    },
+    institution: 'MBSS – Mt. Boucherie Secondary School',
+    location: 'Kelowna, BC, Canada',
+    description: {
+      fr: 'Formation pratique en atelier : usinage conventionnel (tournage, fraisage), lecture de plans et modélisation CAO. Maîtrise bilingue de l’anglais en milieu académique et technique (niveau C2).',
+      en: 'Hands-on workshop training: conventional machining (lathe, mill), blueprint reading, and CAD design. Achieved full bilingual proficiency in academic, technical, and everyday environments (CEFR C2 level).',
     },
   },
 ];
 
 export const experienceData: ExperienceItem[] = [
   {
-    period: 'Avril 2026 — Mai 2026',
+    period: 'Avril — Mai 2026',
     role: {
       fr: 'Stagiaire Ingénieur en Automatisation',
       en: 'Automation Engineering Intern',
@@ -121,22 +134,14 @@ export const experienceData: ExperienceItem[] = [
     location: 'Nivelles, Belgique',
     description: {
       fr: [
-        'Étude et conception de schémas électriques pour des lignes de production industrielle sur mesure.',
-        'Implantation et câblage d’armoires de commande automatisées et tests de continuité.',
-        'Participation à la programmation d’automates industriels et à la mise en service sur site.',
+        'Intégration des processus d’automatisation et de pilotage de lignes industrielles.',
+        'Mise en plan de schémas électriques et réalisation de coffrets électriques de contrôle de lignes automatisées.',
       ],
       en: [
-        'Electrical schematic design and review for custom industrial production lines.',
-        'Layout planning, wiring of automated control cabinets, and electrical continuity testing.',
-        'Hands-on support for industrial PLC programming and on-site commissioning.',
+        'Analyzed industrial production line workflows and integrated automated sequence control logic.',
+        'Designed and updated electrical schematics; assembled, wired, and tested industrial control panels.',
       ],
     },
-    skills: [
-      'Automates Industriels',
-      'Schémas Électriques',
-      'Armoires de commande',
-      'Sécurité machine',
-    ],
   },
   {
     period: 'Depuis Mai 2024',
@@ -148,45 +153,33 @@ export const experienceData: ExperienceItem[] = [
     location: 'Floreffe, Belgique',
     description: {
       fr: [
-        'Supervision opérationnelle des sessions de course et application stricte des protocoles de sécurité.',
-        'Gestion des incidents sous pression et intervention rapide en piste.',
-        'Contrôle technique sommaire et coordination avec le poste de chronométrage.',
+        'Application stricte des normes de sécurité et gestion rapide des interventions sur le circuit.',
+        'Encadrement et briefing des pilotes, coordination des sessions de roulage et régulation du flux client.',
       ],
       en: [
-        'Real-time operational supervision of track sessions and rigorous safety protocol enforcement.',
-        'Incident handling and rapid response under high pressure.',
-        'Basic technical inspection and telemetry/timing coordination.',
+        'Enforced strict racetrack safety regulations, managed incident response, and directed rapid emergency interventions.',
+        'Conducted pilot safety briefings, managed customer flows, and coordinated race session scheduling.',
       ],
     },
-    skills: [
-      'Gestion du stress',
-      'Protocoles de sécurité',
-      'Coordination opérationnelle',
-    ],
   },
   {
     period: 'Étés 2024, 2025 & 2026',
     role: {
-      fr: 'Collaborateur de Laboratoire Saisonnier',
-      en: 'Seasonal Laboratory Assistant',
+      fr: 'Aide de Laboratoire (Emploi Saisonnier)',
+      en: 'Laboratory Technician Assistant (Seasonal)',
     },
     company: 'Croix-Rouge de Belgique — Service du Sang',
     location: 'Namur, Belgique',
     description: {
       fr: [
-        'Réception, enregistrement rigoureux et conditionnement d’échantillons sanguins selon des normes d’hygiène et de traçabilité strictes.',
-        'Respect scrupuleux des protocoles ISO et des procédures opératoires normalisées (SOP).',
+        'Réception, identification et tri des échantillons sanguins selon les protocoles stricts de traçabilité.',
+        'Chargement, surveillance et entretien de premier niveau des automates d’analyse et des centrifugeuses ; décontamination des postes.',
       ],
       en: [
-        'Intake, meticulous cataloging, and sterile handling of blood samples adhering to strict traceability standards.',
-        'Rigorous application of ISO quality guidelines and standard operating procedures (SOP).',
+        'Received, cataloged, and sorted biological samples while maintaining strict traceability and cold chain protocols.',
+        'Loaded, operated, and performed basic preventive maintenance on automated clinical analyzers and industrial centrifuges.',
       ],
     },
-    skills: [
-      'Rigueur & Traçabilité',
-      'Normes ISO / SOP',
-      'Travail en milieu contrôlé',
-    ],
   },
 ];
 
@@ -220,12 +213,12 @@ export const languagesData: LanguageItem[] = [
       en: 'English',
     },
     level: {
-      fr: 'Courant / Bilingue',
-      en: 'Fluent / Bilingual',
+      fr: 'Bilingue / Niveau C2',
+      en: 'Bilingual / CEFR C2 Level',
     },
     details: {
-      fr: 'Immersion d’un an au Canada, échange académique anglophone/francophone à l’Université Laval.',
-      en: '1-year complete immersion in Canada, academic exchange at Université Laval.',
+      fr: 'Échange académique d’un an en immersion complète à la high school MBSS à Kelowna (BC, Canada). Pratique quotidienne et technique.',
+      en: '1-year academic immersion program at MBSS high school in Kelowna (BC, Canada). Fluency in academic and technical environments.',
     },
   },
 ];
@@ -251,23 +244,23 @@ export const skillCategoriesData: SkillCategory[] = [
     },
     skills: [
       { name: 'Python (NumPy, SciPy)' },
-      { name: 'C / C++ Embarqué' },
       { name: 'MATLAB & Simulink' },
+      { name: 'C / C++ Embarqué' },
       { name: 'OpenCV & Traitement d’image' },
-      { name: 'Git & Versioning' },
+      { name: 'SQL & Git' },
     ],
   },
   {
     title: {
       fr: 'Conception CAO & Prototypage',
-      en: 'CAD Design & Rapid Prototyping',
+      en: 'CAD Design & Prototyping',
     },
     skills: [
       { name: 'Dassault SolidWorks (Certifié CSWA)' },
       { name: 'Autodesk Fusion 360' },
       { name: 'Impression 3D FDM & Tranchage' },
-      { name: 'Soudure CMS / Traversant & Câblage' },
-      { name: 'Intégration mécatronique' },
+      { name: 'Usinage conventionnel (Tournage / Fraisage)' },
+      { name: 'Câblage & Soudure électronique' },
     ],
   },
 ];

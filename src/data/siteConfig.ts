@@ -15,6 +15,10 @@ export interface SiteConfig {
     badgeFr: string;
     badgeEn: string;
     targetDate: string;
+    locations: {
+      fr: string;
+      en: string;
+    };
   };
   contact: {
     email: string;
@@ -44,28 +48,29 @@ export const siteConfig: SiteConfig = {
     en: "Master's Student in Industrial Engineering — Automation",
   },
   headline: {
-    fr: "Passionné par la modélisation des systèmes, l'automatisation industrielle, le contrôle commande et le prototypage mécatronique concret.",
-    en: 'Passionate about system modeling, industrial automation, feedback control, and hands-on mechatronic prototyping.',
+    fr: 'Futur ingénieur industriel spécialisé en automatisation et électromécanique. Passionné par la régulation des processus, le contrôle-commande et le prototypage concret.',
+    en: 'Future industrial engineer specializing in automation and electromechanics. Passionate about process regulation, industrial control systems, and hands-on prototyping.',
   },
   availability: {
     status: 'soon',
     badgeFr: 'Préparation de stage — Ingénieur Automaticien • Début 2028',
     badgeEn: 'Upcoming Internship — Automation Engineer • Early 2028',
-    fr: 'À la recherche d’un stage de fin d’études en ingénierie de l’automatisation / systèmes embarqués pour début 2028. Ouvert aux échanges dès aujourd’hui.',
-    en: 'Seeking a graduation internship in automation engineering / embedded systems starting early 2028. Open to discussions right now.',
+    fr: 'À la recherche d’un stage de fin d’études en ingénierie de l’automatisation / électromécanique pour début 2028. Ouvert aux opportunités en Belgique, au Canada et aux États-Unis (USA).',
+    en: 'Seeking a graduation internship in automation / electromechanical engineering starting early 2028. Open to opportunities across Belgium, Canada, and the United States (USA).',
     targetDate: '2028-02',
+    locations: {
+      fr: 'Belgique, Canada, USA',
+      en: 'Belgium, Canada, USA',
+    },
   },
   contact: {
-    // Remplacer par votre véritable adresse e-mail
-    email: 'baptiste.demoulin@example.com',
+    email: 'demobap@gmail.com',
     location: {
       fr: 'Bruxelles / Namur, Belgique',
       en: 'Brussels / Namur, Belgium',
     },
-    // Remplacer par votre URL LinkedIn
-    linkedin: 'https://www.linkedin.com/in/baptiste-demoulin',
-    // Remplacer par votre URL GitHub
-    github: 'https://github.com/baptiste-demoulin',
+    linkedin: 'https://www.linkedin.com/in/baptiste-demoulin-b16999329/',
+    github: 'https://github.com/Baptiste-Demoulin',
   },
   cv: {
     fr: {
