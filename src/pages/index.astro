@@ -1,5 +1,13 @@
 ---
 // Redirection racine vers la version française par défaut (/fr/)
+import { getLocalizedPath } from '../i18n/utils';
+
+const frUrl = getLocalizedPath('', 'fr');
+const enUrl = getLocalizedPath('', 'en');
+const canonicalFr = new URL(
+  frUrl,
+  Astro.site || 'https://baptiste-demoulin.github.io'
+).href;
 ---
 
 <!doctype html>
@@ -12,19 +20,19 @@
       name="description"
       content="Portfolio et CV de Baptiste Demoulin, futur ingénieur en automatisation et électromécanique."
     />
-    <link rel="canonical" href="https://baptiste-demoulin.github.io/fr/" />
-    <meta http-equiv="refresh" content="0;url=/fr/" />
-    <script is:inline>
+    <link rel="canonical" href={canonicalFr} />
+    <meta http-equiv="refresh" content={`0;url=${frUrl}`} />
+    <script is:inline define:vars={{ frUrl, enUrl }}>
       // Détection de langue douce côté client
       try {
         const userLang = navigator.language || navigator.userLanguage || '';
         if (userLang.startsWith('en')) {
-          window.location.replace('/en/');
+          window.location.replace(enUrl);
         } else {
-          window.location.replace('/fr/');
+          window.location.replace(frUrl);
         }
       } catch (e) {
-        window.location.replace('/fr/');
+        window.location.replace(frUrl);
       }
     </script>
   </head>
@@ -38,13 +46,13 @@
       </p>
       <div style="display: flex; gap: 1rem; justify-content: center;">
         <a
-          href="/fr/"
+          href={frUrl}
           style="color: #1d4ed8; text-decoration: underline; font-weight: 500;"
         >
           Version Française (FR)
         </a>
         <a
-          href="/en/"
+          href={enUrl}
           style="color: #1d4ed8; text-decoration: underline; font-weight: 500;"
         >
           English Version (EN)

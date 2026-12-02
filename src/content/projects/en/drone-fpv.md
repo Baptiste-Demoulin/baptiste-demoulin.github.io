@@ -1,22 +1,31 @@
 ---
-title: "Design, Prototyping and Tuning of High-Performance FPV Drones"
-description: "CAD modeling in Autodesk Fusion 360, FDM additive manufacturing, embedded electronics wiring, PID control loop tuning, and flight dynamics telemetry validation."
-date: "2024-2025"
+title: 'Design, Prototyping and Tuning of High-Performance FPV Drones'
+description: 'CAD modeling in Autodesk Fusion 360, FDM additive manufacturing, embedded electronics wiring, PID control loop tuning, and flight dynamics telemetry validation.'
+date: '2024-2025'
 year: 2025
-status: "completed"
-role: "CAD Designer, Electronics Integrator & Remote Pilot"
-tags: ["Autodesk Fusion 360", "FDM 3D Printing (TPU/PETG)", "Betaflight", "PID Control", "SMD Soldering", "Telemetry"]
-category: "embedded"
+status: 'completed'
+role: 'Self-taught'
+tags:
+  [
+    'Autodesk Fusion 360',
+    'FDM 3D Printing (TPU/PETG)',
+    'Betaflight',
+    'PID Control',
+    'SMD Soldering',
+    'Telemetry',
+  ]
+category: 'embedded'
 featured: true
 order: 1
-lang: "en"
+lang: 'en'
 ---
 
 ## 1. Context & Engineering Specifications
 
-Designing a high-performance FPV (*First Person View*) drone for dynamic tracking and racing represents a multi-disciplinary mechatronic challenge: it requires reconciling extreme structural stiffness, minimal weight (thrust-to-weight ratio > 8:1), high electromagnetic immunity against motor switching noise, and rapid, critically-damped feedback control loops.
+Designing a high-performance FPV (_First Person View_) drone for dynamic tracking and racing represents a multi-disciplinary mechatronic challenge: it requires reconciling extreme structural stiffness, minimal weight (thrust-to-weight ratio > 8:1), high electromagnetic immunity against motor switching noise, and rapid, critically-damped feedback control loops.
 
 ### Key Specifications:
+
 - **Dry mass (without battery)**: < 380 g
 - **Frame geometry**: True-X 5-inch layout ensuring clean symmetrical downwash
 - **Supply voltage**: 6S LiPo (22.2 V nominal, 25.2 V peak)
@@ -43,25 +52,28 @@ Designing a high-performance FPV (*First Person View*) drone for dynamic trackin
 ```
 
 ### Technical Bill of Materials:
-| Subsystem | Component / Tech | Engineering Role |
-| :--- | :--- | :--- |
-| **Structure** | 5 mm T700 Toray Carbon + Custom Fusion 360 parts | Maximum torsional rigidity across arms |
-| **Printed parts** | TPU 95A & PETG (FDM) | Vibration damping, shock absorption, and adjustable camera tilt (25° - 45°) |
-| **Compute unit** | STM32F722 flight controller | Real-time digital filtering (cascaded biquad & dynamic notch filters) |
-| **Propulsion** | 2207 1950KV motors + 51466 tri-blade props | Low-end torque optimization and instantaneous step response |
-| **Radio link** | ExpressLRS 2.4 GHz (500 Hz packet rate) | Sub-3ms control latency with error-correction packets |
+
+| Subsystem         | Component / Tech                                 | Engineering Role                                                            |
+| :---------------- | :----------------------------------------------- | :-------------------------------------------------------------------------- |
+| **Structure**     | 5 mm T700 Toray Carbon + Custom Fusion 360 parts | Maximum torsional rigidity across arms                                      |
+| **Printed parts** | TPU 95A & PETG (FDM)                             | Vibration damping, shock absorption, and adjustable camera tilt (25° - 45°) |
+| **Compute unit**  | STM32F722 flight controller                      | Real-time digital filtering (cascaded biquad & dynamic notch filters)       |
+| **Propulsion**    | 2207 1950KV motors + 51466 tri-blade props       | Low-end torque optimization and instantaneous step response                 |
+| **Radio link**    | ExpressLRS 2.4 GHz (500 Hz packet rate)          | Sub-3ms control latency with error-correction packets                       |
 
 ---
 
 ## 3. Engineering Challenges & Solutions
 
 ### A. Harmonic noise filtering on the inertial sensor
+
 **Issue:** Under hard throttle transitions, brushless motor commutations and propeller vortex shedding produce high-frequency vibrations (150 Hz – 450 Hz) that pollute the MEMS gyroscope readings, inducing control drift and severe motor heating.
 
 **Engineered Solution:**
+
 1. **Mechanical isolation**: Custom-designed silicone grommets and TPU standoffs isolating the flight controller stack.
 2. **Advanced DSP filtering (Betaflight)**:
-   - Configured dynamic PT1 low-pass filtering coupled with bidirectional DShot *RPM Notch Filtering*.
+   - Configured dynamic PT1 low-pass filtering coupled with bidirectional DShot _RPM Notch Filtering_.
    - Targeted real-time notch attenuation tracking the instantaneous fundamental electrical frequency of each motor.
 
 ```c
@@ -75,6 +87,7 @@ void apply_rpm_notch(float gyro_data[], float motor_frequency[]) {
 ```
 
 ### B. Center of mass & moment of inertia minimization
+
 To minimize polar moment of inertia $I_z$, the densest components (4-in-1 ESC and LiPo pack) were concentrated at the strict barycenter of the craft. Custom CAD TPU mounts protect the optical sensor during high-velocity impacts without transferring shear stress to the main PCB.
 
 ---

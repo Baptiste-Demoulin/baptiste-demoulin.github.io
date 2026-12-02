@@ -1,7 +1,26 @@
 import { defaultLang, ui, type Lang, languages } from './ui';
+import { siteConfig } from '../data/siteConfig';
+
+function getNormalizedBase(): string {
+  return import.meta.env.BASE_URL.replace(/\/+$/, '');
+}
+
+export function withBase(path: string): string {
+  const base = getNormalizedBase();
+  const clean = path.replace(/^\/+/, '');
+  return clean ? `${base}/${clean}` : `${base || ''}/`;
+}
+
+function stripBase(pathname: string): string {
+  const base = getNormalizedBase();
+  if (base && (pathname === base || pathname.startsWith(`${base}/`))) {
+    return pathname.slice(base.length) || '/';
+  }
+  return pathname;
+}
 
 export function getLangFromUrl(url: URL): Lang {
-  const [, lang] = url.pathname.split('/');
+  const [, lang] = stripBase(url.pathname).split('/');
   if (lang in languages) {
     return lang as Lang;
   }
@@ -21,18 +40,19 @@ export function getLocalizedPath(path: string, lang: Lang): string {
     segments.shift();
   }
   const cleanPath = segments.join('/');
-  return `/${lang}/${cleanPath}${cleanPath.length > 0 ? '/' : ''}`;
+  const localized = `${lang}/${cleanPath}${cleanPath.length > 0 ? '/' : ''}`;
+  return withBase(localized);
 }
 
 export function getSwitchLanguageUrl(
   currentUrl: URL,
   targetLang: Lang
 ): string {
-  const pathname = currentUrl.pathname;
+  const pathname = stripBase(currentUrl.pathname);
   const segments = pathname.split('/').filter(Boolean);
 
   if (segments.length === 0) {
-    return `/${targetLang}/`;
+    return withBase(`${targetLang}/`);
   }
 
   // Si le premier segment est une langue connue, on le remplace
@@ -42,5 +62,10 @@ export function getSwitchLanguageUrl(
     segments.unshift(targetLang);
   }
 
-  return `/${segments.join('/')}/`;
+  return withBase(`${segments.join('/')}/`);
+}
+
+export function getCvPath(lang: Lang): string {
+  const rawPath = lang === 'fr' ? siteConfig.cv.fr.path : siteConfig.cv.en.path;
+  return withBase(rawPath);
 }

@@ -4,7 +4,7 @@ import CopyEmail from '../../components/ui/CopyEmail.astro';
 import Button from '../../components/ui/Button.astro';
 import Badge from '../../components/ui/Badge.astro';
 import type { Lang } from '../../i18n/ui';
-import { useTranslations } from '../../i18n/utils';
+import { useTranslations, getCvPath } from '../../i18n/utils';
 import { siteConfig } from '../../data/siteConfig';
 
 export function getStaticPaths() {
@@ -14,7 +14,7 @@ export function getStaticPaths() {
 const { lang } = Astro.params as { lang: Lang };
 const t = useTranslations(lang);
 
-const cvPath = lang === 'fr' ? siteConfig.cv.fr.path : siteConfig.cv.en.path;
+const cvPath = getCvPath(lang);
 ---
 
 <BaseLayout

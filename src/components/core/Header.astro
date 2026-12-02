@@ -4,6 +4,7 @@ import {
   useTranslations,
   getLocalizedPath,
   getSwitchLanguageUrl,
+  getCvPath,
 } from '../../i18n/utils';
 import { siteConfig } from '../../data/siteConfig';
 import MobileMenu from './MobileMenu.astro';
@@ -17,8 +18,9 @@ interface Props {
 const { lang, currentPath = Astro.url.pathname, alternateUrl } = Astro.props;
 const t = useTranslations(lang);
 
+const homeHref = getLocalizedPath('', lang);
 const navLinks = [
-  { href: getLocalizedPath('', lang), label: t('nav.home') },
+  { href: homeHref, label: t('nav.home') },
   { href: getLocalizedPath('projects', lang), label: t('nav.projects') },
   { href: getLocalizedPath('cv', lang), label: t('nav.cv') },
   { href: getLocalizedPath('contact', lang), label: t('nav.contact') },
@@ -26,7 +28,7 @@ const navLinks = [
 
 const targetLang: Lang = lang === 'fr' ? 'en' : 'fr';
 const switchUrl = alternateUrl || getSwitchLanguageUrl(Astro.url, targetLang);
-const cvPath = lang === 'fr' ? siteConfig.cv.fr.path : siteConfig.cv.en.path;
+const cvPath = getCvPath(lang);
 ---
 
 <header class="sticky top-0 z-40 w-full border-b border-zinc-200/80 bg-white/90 backdrop-blur-md transition-colors">
@@ -55,7 +57,7 @@ const cvPath = lang === 'fr' ? siteConfig.cv.fr.path : siteConfig.cv.en.path;
       {navLinks.map((link) => {
         const isActive =
           currentPath === link.href ||
-          (link.href !== `/${lang}/` && currentPath.startsWith(link.href));
+          (link.href !== homeHref && currentPath.startsWith(link.href));
         return (
           <a
             href={link.href}
@@ -159,5 +161,5 @@ const cvPath = lang === 'fr' ? siteConfig.cv.fr.path : siteConfig.cv.en.path;
     </div>
   </div>
 
-  <MobileMenu lang={lang} currentPath={currentPath} />
+  <MobileMenu lang={lang} currentPath={currentPath} alternateUrl={switchUrl} />
 </header>

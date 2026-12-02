@@ -4,27 +4,32 @@ import {
   useTranslations,
   getLocalizedPath,
   getSwitchLanguageUrl,
+  getCvPath,
 } from '../../i18n/utils';
 import { siteConfig } from '../../data/siteConfig';
 
 interface Props {
   lang: Lang;
   currentPath: string;
+  alternateUrl?: string;
 }
 
-const { lang, currentPath } = Astro.props;
+const { lang, currentPath, alternateUrl } = Astro.props;
 const t = useTranslations(lang);
 
+const homeHref = getLocalizedPath('', lang);
 const navLinks = [
-  { href: getLocalizedPath('', lang), label: t('nav.home') },
+  { href: homeHref, label: t('nav.home') },
   { href: getLocalizedPath('projects', lang), label: t('nav.projects') },
   { href: getLocalizedPath('cv', lang), label: t('nav.cv') },
   { href: getLocalizedPath('contact', lang), label: t('nav.contact') },
 ];
 
-const cvPath = lang === 'fr' ? siteConfig.cv.fr.path : siteConfig.cv.en.path;
-const frSwitchUrl = getSwitchLanguageUrl(Astro.url, 'fr');
-const enSwitchUrl = getSwitchLanguageUrl(Astro.url, 'en');
+const cvPath = getCvPath(lang);
+const frSwitchUrl =
+  lang === 'fr' ? '#' : alternateUrl || getSwitchLanguageUrl(Astro.url, 'fr');
+const enSwitchUrl =
+  lang === 'en' ? '#' : alternateUrl || getSwitchLanguageUrl(Astro.url, 'en');
 ---
 
 <div
@@ -72,7 +77,7 @@ const enSwitchUrl = getSwitchLanguageUrl(Astro.url, 'en');
       {navLinks.map((link) => {
         const isActive =
           currentPath === link.href ||
-          (link.href !== `/${lang}/` && currentPath.startsWith(link.href));
+          (link.href !== homeHref && currentPath.startsWith(link.href));
         return (
           <a
             href={link.href}

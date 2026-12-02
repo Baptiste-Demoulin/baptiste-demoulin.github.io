@@ -1,6 +1,6 @@
 ---
 import type { Lang } from '../i18n/ui';
-import { useTranslations, getSwitchLanguageUrl } from '../i18n/utils';
+import { useTranslations, getSwitchLanguageUrl, withBase } from '../i18n/utils';
 import { siteConfig } from '../data/siteConfig';
 import Header from '../components/core/Header.astro';
 import Footer from '../components/core/Footer.astro';
@@ -12,6 +12,7 @@ interface Props {
   lang: Lang;
   alternateUrl?: string;
   ogType?: 'website' | 'article';
+  noindex?: boolean;
 }
 
 const {
@@ -20,6 +21,7 @@ const {
   lang,
   alternateUrl,
   ogType = 'website',
+  noindex = false,
 } = Astro.props;
 
 const t = useTranslations(lang);
@@ -30,10 +32,8 @@ const pageTitle = title
 
 const pageDescription = description || siteConfig.headline[lang];
 
-const canonicalURL = new URL(
-  Astro.url.pathname,
-  Astro.site || 'https://baptiste-demoulin.github.io'
-);
+const siteOrigin = Astro.site || 'https://baptiste-demoulin.github.io';
+const canonicalURL = new URL(Astro.url.pathname, siteOrigin);
 
 const targetLang: Lang = lang === 'fr' ? 'en' : 'fr';
 const computedAlternateUrl =
@@ -41,14 +41,9 @@ const computedAlternateUrl =
 
 const frPath = lang === 'fr' ? Astro.url.pathname : computedAlternateUrl;
 const enPath = lang === 'en' ? Astro.url.pathname : computedAlternateUrl;
-const frUrl = new URL(
-  frPath,
-  Astro.site || 'https://baptiste-demoulin.github.io'
-).href;
-const enUrl = new URL(
-  enPath,
-  Astro.site || 'https://baptiste-demoulin.github.io'
-).href;
+const frUrl = new URL(frPath, siteOrigin).href;
+const enUrl = new URL(enPath, siteOrigin).href;
+const faviconHref = withBase('/favicon.svg');
 ---
 
 <!doctype html>
@@ -56,25 +51,30 @@ const enUrl = new URL(
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" href={faviconHref} />
     <meta name="generator" content={Astro.generator} />
+    {noindex && <meta name="robots" content="noindex" />}
 
     <!-- SEO Essentiel -->
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
     <meta name="author" content={siteConfig.name} />
-    <link rel="canonical" href={canonicalURL.href} />
+    {!noindex && <link rel="canonical" href={canonicalURL.href} />}
 
     <!-- i18n & Hreflang SEO -->
-    <link rel="alternate" hreflang="fr" href={frUrl} />
-    <link rel="alternate" hreflang="en" href={enUrl} />
-    <link rel="alternate" hreflang="x-default" href={frUrl} />
+    {!noindex && (
+      <>
+        <link rel="alternate" hreflang="fr" href={frUrl} />
+        <link rel="alternate" hreflang="en" href={enUrl} />
+        <link rel="alternate" hreflang="x-default" href={frUrl} />
+      </>
+    )}
 
     <!-- Open Graph (LinkedIn, Facebook, Discord) -->
     <meta property="og:type" content={ogType} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
-    <meta property="og:url" content={canonicalURL.href} />
+    {!noindex && <meta property="og:url" content={canonicalURL.href} />}
     <meta property="og:site_name" content={siteConfig.name} />
     <meta property="og:locale" content={lang === 'fr' ? 'fr_FR' : 'en_US'} />
     <meta

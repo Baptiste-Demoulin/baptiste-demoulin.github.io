@@ -2,6 +2,7 @@
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import ProjectLayout from '../../../layouts/ProjectLayout.astro';
 import type { Lang } from '../../../i18n/ui';
+import { getLocalizedPath } from '../../../i18n/utils';
 import { siteConfig } from '../../../data/siteConfig';
 
 interface StaticPath {
@@ -29,8 +30,8 @@ export async function getStaticPaths(): Promise<StaticPath[]> {
       (p) => p.id.replace(/\.mdx?$/, '') === `${altLang}/${slug}`
     );
     const alternateUrl = hasAlt
-      ? `/${altLang}/projects/${slug}/`
-      : `/${altLang}/projects/`;
+      ? getLocalizedPath(`projects/${slug}`, altLang)
+      : getLocalizedPath('projects', altLang);
 
     return {
       params: { lang, slug },

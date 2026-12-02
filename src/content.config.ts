@@ -14,7 +14,7 @@ const projects = defineCollection({
     tags: z.array(z.string()),
     category: z.enum(['embedded', 'automation', 'robotics', 'mechanical']),
     featured: z.boolean().default(false),
-    githubUrl: z.string().optional(),
+    githubUrl: z.url().optional(),
     heroImage: z.string().optional(),
     order: z.number().default(0),
     lang: z.enum(['fr', 'en']).optional(),

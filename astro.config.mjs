@@ -28,6 +28,7 @@ export default defineConfig({
 
   integrations: [
     sitemap({
+      filter: (page) => page !== 'https://baptiste-demoulin.github.io/',
       i18n: {
         defaultLocale: 'fr',
         locales: {

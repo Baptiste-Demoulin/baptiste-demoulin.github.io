@@ -2,12 +2,18 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Button from '../components/ui/Button.astro';
 import { siteConfig } from '../data/siteConfig';
+import { getLocalizedPath } from '../i18n/utils';
+
+const frHomeUrl = getLocalizedPath('', 'fr');
+const enHomeUrl = getLocalizedPath('', 'en');
 ---
 
 <BaseLayout
   lang="fr"
   title="404 — Page non trouvée"
   description="La ressource d'ingénierie demandée n'existe pas ou a été déplacée."
+  alternateUrl={enHomeUrl}
+  noindex={true}
 >
   <div class="mx-auto max-w-2xl px-4 py-24 sm:py-32 text-center">
     <span class="font-mono text-sm font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
@@ -24,10 +30,10 @@ import { siteConfig } from '../data/siteConfig';
     </p>
 
     <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
-      <Button href="/fr/" variant="primary" size="md">
+      <Button href={frHomeUrl} variant="primary" size="md">
         <span>← Retour à l'accueil (FR)</span>
       </Button>
-      <Button href="/en/" variant="outline" size="md">
+      <Button href={enHomeUrl} variant="outline" size="md">
         <span>Homepage (EN)</span>
       </Button>
     </div>

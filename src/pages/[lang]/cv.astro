@@ -4,7 +4,7 @@ import TimelineItem from '../../components/cv/TimelineItem.astro';
 import SkillsGrid from '../../components/home/SkillsGrid.astro';
 import Button from '../../components/ui/Button.astro';
 import type { Lang } from '../../i18n/ui';
-import { useTranslations } from '../../i18n/utils';
+import { useTranslations, getCvPath } from '../../i18n/utils';
 import { siteConfig } from '../../data/siteConfig';
 import { educationData, experienceData } from '../../data/cvData';
 
@@ -15,7 +15,7 @@ export function getStaticPaths() {
 const { lang } = Astro.params as { lang: Lang };
 const t = useTranslations(lang);
 
-const cvPath = lang === 'fr' ? siteConfig.cv.fr.path : siteConfig.cv.en.path;
+const cvPath = getCvPath(lang);
 const cvFileName =
   lang === 'fr' ? siteConfig.cv.fr.filename : siteConfig.cv.en.filename;
 ---
