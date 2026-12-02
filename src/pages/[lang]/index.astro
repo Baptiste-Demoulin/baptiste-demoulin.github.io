@@ -25,6 +25,9 @@ const allProjects = await getCollection('projects', (entry) =>
 const featuredProjects = allProjects
   .filter((p) => p.data.featured)
   .sort((a, b) => a.data.order - b.data.order);
+
+const showFeaturedProjects =
+  !siteConfig.projectsWip && featuredProjects.length > 0;
 ---
 
 <BaseLayout
@@ -35,8 +38,10 @@ const featuredProjects = allProjects
   <!-- Section Hero -->
   <Hero lang={lang} />
 
-  <!-- Section Projets Phares -->
-  <FeaturedProjects lang={lang} projects={featuredProjects} />
+  <!-- Section Projets Phares (masquée tant que projectsWip est activé) -->
+  {showFeaturedProjects && (
+    <FeaturedProjects lang={lang} projects={featuredProjects} />
+  )}
 
   <!-- Grille de compétences techniques -->
   <SkillsGrid lang={lang} showCvLink={true} />

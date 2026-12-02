@@ -1,9 +1,20 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { getCollection, render, type CollectionEntry } from 'astro:content';
 import ProjectLayout from '../../../layouts/ProjectLayout.astro';
 import type { Lang } from '../../../i18n/ui';
+import { siteConfig } from '../../../data/siteConfig';
 
-export async function getStaticPaths() {
+interface StaticPath {
+  params: { lang: Lang; slug: string };
+  props: { entry: CollectionEntry<'projects'>; alternateUrl: string };
+}
+
+export async function getStaticPaths(): Promise<StaticPath[]> {
+  // En mode Work in Progress, les pages individuelles des projets ne sont pas publiées
+  if (siteConfig.projectsWip) {
+    return [];
+  }
+
   const projects = await getCollection('projects');
 
   return projects.map((entry) => {

@@ -1,4 +1,10 @@
 export interface SiteConfig {
+  /**
+   * Mode "Work in Progress" pour la section Projets :
+   * - true  : affiche une page "En cours de développement" sur /projects/ et masque les fiches projets
+   * - false : remet immédiatement en ligne la page Projets complète et toutes les fiches détaillées
+   */
+  projectsWip: boolean;
   name: string;
   role: {
     fr: string;
@@ -42,6 +48,7 @@ export interface SiteConfig {
 }
 
 export const siteConfig: SiteConfig = {
+  projectsWip: true,
   name: 'Baptiste Demoulin',
   role: {
     fr: 'Étudiant en Master Ingénieur Industriel — Automatisation',

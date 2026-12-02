@@ -17,6 +17,12 @@ const availabilityBadgeText =
   lang === 'fr'
     ? siteConfig.availability.badgeFr
     : siteConfig.availability.badgeEn;
+const primaryCtaHref = siteConfig.projectsWip
+  ? getLocalizedPath('cv', lang)
+  : getLocalizedPath('projects', lang);
+const primaryCtaLabel = siteConfig.projectsWip
+  ? t('action.viewCv')
+  : t('action.viewProjects');
 ---
 
 <section
@@ -50,13 +56,9 @@ const availabilityBadgeText =
 
       <!-- Boutons d'action -->
       <div class="mt-8 flex flex-wrap items-center gap-3 sm:gap-4">
-        <!-- Bouton primaire : Voir les projets -->
-        <Button
-          href={getLocalizedPath('projects', lang)}
-          variant="primary"
-          size="md"
-        >
-          <span>{t('action.viewProjects')}</span>
+        <!-- Bouton primaire : Parcours/CV (en mode WIP) ou Projets -->
+        <Button href={primaryCtaHref} variant="primary" size="md">
+          <span>{primaryCtaLabel}</span>
           <svg
             class="w-4 h-4"
             fill="none"

@@ -20,6 +20,7 @@ export const ui = {
 
     // Actions & Boutons
     'action.viewProjects': 'Voir les projets',
+    'action.viewCv': 'Consulter le parcours / CV',
     'action.downloadCv': 'Télécharger le CV (PDF)',
     'action.downloadCvShort': 'Télécharger CV (PDF)',
     'action.copyEmail': "Copier l'adresse",
@@ -68,6 +69,18 @@ export const ui = {
     'projects.status.in-progress': 'En cours',
     'projects.status.prototype': 'Prototype fonctionnel',
     'projects.featuredBadge': 'Phare',
+    'projects.wip.metaTitle': 'Projets (En développement)',
+    'projects.wip.metaDescription':
+      'La page Projets de Baptiste Demoulin est actuellement en cours de développement.',
+    'projects.wip.badge': 'Work in Progress • En développement',
+    'projects.wip.title': 'Page Projets en cours de développement',
+    'projects.wip.description':
+      'La documentation technique et la mise en ligne des projets d’ingénierie (automatisation, systèmes embarqués, robotique et CAO) sont actuellement en cours de finalisation.',
+    'projects.wip.note':
+      'En attendant l’ouverture complète du carnet technique, vous pouvez consulter mon parcours académique et mes expériences professionnelles, ou explorer mes dépôts sur GitHub.',
+    'projects.wip.ctaCv': 'Consulter le parcours / CV',
+    'projects.wip.ctaGithub': 'Voir le profil GitHub',
+    'projects.wip.upcomingLabel': 'Domaines documentés prochainement :',
 
     // Page Détail Projet
     'project.meta.role': 'Rôle technique',
@@ -134,6 +147,7 @@ export const ui = {
 
     // Actions & Buttons
     'action.viewProjects': 'Explore Projects',
+    'action.viewCv': 'View Resume / CV',
     'action.downloadCv': 'Download Resume (PDF)',
     'action.downloadCvShort': 'Download Resume (PDF)',
     'action.copyEmail': 'Copy email address',
@@ -181,6 +195,18 @@ export const ui = {
     'projects.status.in-progress': 'In progress',
     'projects.status.prototype': 'Functional prototype',
     'projects.featuredBadge': 'Featured',
+    'projects.wip.metaTitle': 'Projects (Work in Progress)',
+    'projects.wip.metaDescription':
+      'Baptiste Demoulin’s Engineering Projects page is currently a work in progress.',
+    'projects.wip.badge': 'Work in Progress',
+    'projects.wip.title': 'Projects Page — Work in Progress',
+    'projects.wip.description':
+      'The engineering case studies and technical documentation (automation, embedded systems, robotics, and CAD) are currently being finalized and will be published soon.',
+    'projects.wip.note':
+      'In the meantime, feel free to review my academic background and industrial experience, or explore my repositories on GitHub.',
+    'projects.wip.ctaCv': 'View Resume / CV',
+    'projects.wip.ctaGithub': 'View GitHub Profile',
+    'projects.wip.upcomingLabel': 'Upcoming domains:',
 
     // Project Detail Page
     'project.meta.role': 'Engineering Role',
