@@ -22,3 +22,9 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# local documentation, editor, formatter, and agent instructions
+docs/
+AGENTS.md
+.vscode/
+.prettierrc.mjs
