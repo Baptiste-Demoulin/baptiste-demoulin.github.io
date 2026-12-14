@@ -5,17 +5,7 @@ date: '2026-actuel'
 year: 2026
 status: 'in-progress'
 role: 'Autodidacte'
-tags:
-  [
-    'Python',
-    'OpenCV',
-    'ROS 2',
-    'LiDAR 2D',
-    'Raspberry Pi / Jetson',
-    'Behavior Cloning',
-    'PWM / Servomoteur',
-    'Filtrage Kalman',
-  ]
+tags: ['ROS 2', 'Python', 'OpenCV', 'LiDAR 2D']
 category: 'robotics'
 featured: true
 order: 2

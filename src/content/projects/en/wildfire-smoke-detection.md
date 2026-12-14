@@ -5,19 +5,10 @@ date: 'Fall 2026'
 year: 2026
 status: 'completed'
 role: 'Academic Team Project (4-member team) — Université Laval'
-tags:
-  [
-    'PyTorch',
-    'Computer Vision',
-    'EfficientNet-B0',
-    'Transfer Learning',
-    'Grad-CAM',
-    'Domain Shift',
-    'Python',
-    'D-Fire / FIgLib',
-  ]
+tags: ['PyTorch', 'Python', 'Computer Vision', 'Transfer Learning']
 category: 'robotics'
 featured: true
+githubUrl: 'https://github.com/Baptiste-Demoulin/smoke-detection-ulaval'
 order: 3
 lang: 'en'
 ---

@@ -5,15 +5,7 @@ date: '2024-2025'
 year: 2025
 status: 'completed'
 role: 'Autodidacte'
-tags:
-  [
-    'Autodesk Fusion 360',
-    'Impression 3D FDM (TPU/PETG)',
-    'Betaflight',
-    'Contrôle PID',
-    'Soudure CMS',
-    'Télémétrie',
-  ]
+tags: ['Fusion 360', 'Impression 3D', 'Contrôle PID', 'Betaflight']
 category: 'embedded'
 featured: true
 order: 1

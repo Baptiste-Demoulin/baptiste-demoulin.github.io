@@ -5,15 +5,7 @@ date: '2024-2025'
 year: 2025
 status: 'completed'
 role: 'Self-taught'
-tags:
-  [
-    'Autodesk Fusion 360',
-    'FDM 3D Printing (TPU/PETG)',
-    'Betaflight',
-    'PID Control',
-    'SMD Soldering',
-    'Telemetry',
-  ]
+tags: ['Fusion 360', '3D Printing', 'PID Control', 'Betaflight']
 category: 'embedded'
 featured: true
 order: 1

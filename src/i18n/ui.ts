@@ -28,7 +28,7 @@ export const ui = {
     'action.copyEmail': "Copier l'adresse",
     'action.emailCopied': 'Adresse e-mail copiée !',
     'action.sendEmailTo': 'Envoyer un e-mail à',
-    'action.backToProjects': '← Retour à tous les projets',
+    'action.backToProjects': 'Retour à tous les projets',
     'action.allCategories': 'Tous les projets',
     'action.viewDetails': 'Consulter le carnet technique',
     'action.githubRepo': 'Dépôt GitHub',
@@ -46,9 +46,8 @@ export const ui = {
     'home.hero.availabilityVal': 'Début 2028 (Stage)',
     'home.hero.location': 'Mobilité :',
     'home.hero.locationVal': 'Belgique, Canada, USA',
-    'home.featuredTitle': 'Projets Phares & Réalisations',
-    'home.featuredSubtitle':
-      'Sélection de projets illustrant l’intégration CAO, le contrôle-commande et le prototypage concret.',
+    'home.featuredTitle': 'Projets & Réalisations',
+    'home.featuredSubtitle': 'Voici quelques-uns de mes projets personnels.',
     'home.skillsTitle': 'Pôles de Compétences Clés',
     'home.skillsSubtitle':
       'Compétences appliquées aux systèmes industriels automatisés et au contrôle-commande.',
@@ -168,7 +167,7 @@ export const ui = {
     'action.copyEmail': 'Copy email address',
     'action.emailCopied': 'Email address copied!',
     'action.sendEmailTo': 'Send an email to',
-    'action.backToProjects': '← Back to all projects',
+    'action.backToProjects': 'Back to all projects',
     'action.allCategories': 'All projects',
     'action.viewDetails': 'View technical spec',
     'action.githubRepo': 'GitHub repository',
@@ -185,9 +184,8 @@ export const ui = {
     'home.hero.availabilityVal': 'Early 2028 (Internship)',
     'home.hero.location': 'Mobility:',
     'home.hero.locationVal': 'Belgium, Canada, USA',
-    'home.featuredTitle': 'Featured Engineering Projects',
-    'home.featuredSubtitle':
-      'Selected work highlighting CAD modeling, industrial control, and hands-on prototyping.',
+    'home.featuredTitle': 'Projects & Work',
+    'home.featuredSubtitle': 'Here are a few of my personal projects.',
     'home.skillsTitle': 'Core Engineering Domains',
     'home.skillsSubtitle':
       'Applied skill set in automated industrial processes and electromechanics.',

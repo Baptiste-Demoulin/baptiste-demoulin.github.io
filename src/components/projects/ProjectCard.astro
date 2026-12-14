@@ -12,7 +12,6 @@ interface Props {
   tags: string[];
   category: 'embedded' | 'automation' | 'robotics' | 'mechanical';
   lang: Lang;
-  featured?: boolean;
 }
 
 const {
@@ -24,7 +23,6 @@ const {
   tags,
   category,
   lang,
-  featured = false,
 } = Astro.props;
 
 const t = useTranslations(lang);
@@ -65,11 +63,6 @@ const projectHref = `${getLocalizedPath('projects', lang)}${slug}/`;
         <Badge variant={statusVariants[status]} hasDot size="sm">
           {statusLabels[status]}
         </Badge>
-        {featured && (
-          <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-blue-50 text-blue-700 border border-blue-200">
-            {t('projects.featuredBadge')}
-          </span>
-        )}
         <span class="text-xs font-mono text-zinc-400">
           {categoryLabels[category] || category}
         </span>
