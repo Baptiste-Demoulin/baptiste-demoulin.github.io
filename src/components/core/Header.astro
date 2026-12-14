@@ -52,7 +52,7 @@ const cvPath = getCvPath(lang);
     <!-- Navigation Desktop -->
     <nav
       class="hidden md:flex items-center gap-1"
-      aria-label="Navigation principale"
+      aria-label={t('nav.mainAria')}
     >
       {navLinks.map((link) => {
         const isActive =
@@ -104,7 +104,7 @@ const cvPath = getCvPath(lang);
       <div
         class="inline-flex items-center rounded-md border border-zinc-200 bg-zinc-50 p-0.5 text-xs font-mono"
         role="group"
-        aria-label="Sélecteur de langue"
+        aria-label={t('nav.langSwitchAria')}
       >
         <a
           href={lang === 'fr' ? '#' : switchUrl}

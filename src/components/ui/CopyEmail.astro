@@ -3,10 +3,17 @@ interface Props {
   email: string;
   copyLabel: string;
   copiedLabel: string;
+  sendEmailLabel?: string;
   class?: string;
 }
 
-const { email, copyLabel, copiedLabel, class: className = '' } = Astro.props;
+const {
+  email,
+  copyLabel,
+  copiedLabel,
+  sendEmailLabel = 'Send an email to',
+  class: className = '',
+} = Astro.props;
 ---
 
 <div class:list={['inline-flex flex-wrap items-center gap-2', className]}>
@@ -14,7 +21,7 @@ const { email, copyLabel, copiedLabel, class: className = '' } = Astro.props;
     <a
       href={`mailto:${email}`}
       class="px-3 py-1.5 font-mono text-sm text-zinc-800 hover:text-blue-700 hover:underline transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 rounded"
-      title={`Envoyer un email à ${email}`}
+      title={`${sendEmailLabel} ${email}`}
     >
       {email}
     </a>
@@ -69,8 +76,8 @@ const { email, copyLabel, copiedLabel, class: className = '' } = Astro.props;
 
     btn.addEventListener('click', async () => {
       const email = btn.getAttribute('data-email') || '';
-      const copyLabel = btn.getAttribute('data-copy-label') || 'Copier';
-      const copiedLabel = btn.getAttribute('data-copied-label') || 'Copié !';
+      const copyLabel = btn.getAttribute('data-copy-label') || 'Copy';
+      const copiedLabel = btn.getAttribute('data-copied-label') || 'Copied!';
       const copyText = document.getElementById('copy-text');
       const copyIcon = document.getElementById('copy-icon');
       const checkIcon = document.getElementById('check-icon');
@@ -79,7 +86,7 @@ const { email, copyLabel, copiedLabel, class: className = '' } = Astro.props;
         if (navigator.clipboard && navigator.clipboard.writeText) {
           await navigator.clipboard.writeText(email);
         } else {
-          window.prompt("Copier l'adresse e-mail :", email);
+          window.prompt(`${copyLabel}:`, email);
         }
 
         if (copyText) copyText.textContent = copiedLabel;

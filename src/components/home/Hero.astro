@@ -13,6 +13,7 @@ const { lang } = Astro.props;
 const t = useTranslations(lang);
 
 const cvPath = getCvPath(lang);
+const projectsPath = getLocalizedPath('projects', lang);
 const availabilityBadgeText =
   lang === 'fr'
     ? siteConfig.availability.badgeFr
@@ -51,7 +52,10 @@ const primaryCtaLabel = siteConfig.projectsWip
 
       <!-- Courte accroche d'ingénierie -->
       <p class="mt-4 text-base sm:text-lg text-zinc-600 leading-relaxed">
-        {siteConfig.headline[lang]}
+        {t('home.hero.bioBeforeLink')}<a
+          href={projectsPath}
+          class="font-medium text-blue-700 underline underline-offset-4 decoration-blue-700/40 hover:text-blue-800 hover:decoration-blue-800 transition-colors"
+        >{t('home.hero.bioLinkText')}</a>&nbsp;<span aria-hidden="true">→</span>
       </p>
 
       <!-- Boutons d'action -->

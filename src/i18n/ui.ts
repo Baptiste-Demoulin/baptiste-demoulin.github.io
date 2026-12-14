@@ -5,26 +5,29 @@ export const languages = {
 
 export type Lang = keyof typeof languages;
 
-export const defaultLang: Lang = 'fr';
+export const defaultLang: Lang = 'en';
 
 export const ui = {
   fr: {
     // Navigation
     'nav.home': 'Accueil',
     'nav.projects': 'Projets',
-    'nav.cv': 'Parcours / CV',
+    'nav.cv': 'Parcours',
     'nav.contact': 'Contact',
     'nav.skipToContent': 'Aller au contenu principal',
     'nav.menu': 'Menu',
     'nav.close': 'Fermer',
+    'nav.mainAria': 'Navigation principale',
+    'nav.langSwitchAria': 'Sélecteur de langue',
 
     // Actions & Boutons
     'action.viewProjects': 'Voir les projets',
-    'action.viewCv': 'Consulter le parcours / CV',
+    'action.viewCv': 'Consulter le parcours',
     'action.downloadCv': 'Télécharger le CV (PDF)',
     'action.downloadCvShort': 'Télécharger CV (PDF)',
     'action.copyEmail': "Copier l'adresse",
     'action.emailCopied': 'Adresse e-mail copiée !',
+    'action.sendEmailTo': 'Envoyer un e-mail à',
     'action.backToProjects': '← Retour à tous les projets',
     'action.allCategories': 'Tous les projets',
     'action.viewDetails': 'Consulter le carnet technique',
@@ -34,6 +37,9 @@ export const ui = {
     // Page Accueil
     'home.heroBadge':
       'Préparation de stage — Ingénieur Automaticien • Début 2028',
+    'home.hero.bioBeforeLink':
+      "J'aime faire le pont entre le code et le matériel, surtout quand il s'agit de robotique mobile et de machine learning. Formé entre l'ECAM Bruxelles et l'Université Laval, je cherche aujourd'hui un stage en Amérique du Nord pour début 2028. Si vous voulez voir ce que je construis en dehors des cours, passez faire un tour sur mes ",
+    'home.hero.bioLinkText': 'projets personnels',
     'home.hero.institution': 'Établissement :',
     'home.hero.institutionVal': 'ECAM Bruxelles',
     'home.hero.availability': 'Disponibilité :',
@@ -54,8 +60,10 @@ export const ui = {
     'home.viewAllProjects': 'Explorer tous les projets',
     'home.ctaQuestion': 'Un projet d’ingénierie ou une opportunité de stage ?',
     'home.ctaContactBtn': 'Accéder à la page contact',
+    'home.ctaLinkedinBtn': 'Profil LinkedIn',
 
     // Page Projets
+    'projects.eyebrow': 'Projets d’Ingénierie',
     'projects.title': 'Projets d’Ingénierie & Carnet Technique',
     'projects.subtitle':
       'Documentation méthodique de réalisations en automatisation, robotique, CAO et régulation.',
@@ -78,11 +86,12 @@ export const ui = {
       'La documentation technique et la mise en ligne des projets d’ingénierie (automatisation, systèmes embarqués, robotique et CAO) sont actuellement en cours de finalisation.',
     'projects.wip.note':
       'En attendant l’ouverture complète du carnet technique, vous pouvez consulter mon parcours académique et mes expériences professionnelles, ou explorer mes dépôts sur GitHub.',
-    'projects.wip.ctaCv': 'Consulter le parcours / CV',
+    'projects.wip.ctaCv': 'Consulter le parcours',
     'projects.wip.ctaGithub': 'Voir le profil GitHub',
     'projects.wip.upcomingLabel': 'Domaines documentés prochainement :',
 
     // Page Détail Projet
+    'project.tagsAria': 'Tags techniques',
     'project.meta.role': 'Rôle technique',
     'project.meta.date': 'Période / Date',
     'project.meta.status': 'Statut du projet',
@@ -130,6 +139,10 @@ export const ui = {
     // Footer & 404
     'footer.role': 'Ingénieur Industriel en Automatisation',
     'footer.rights': 'Tous droits réservés.',
+    'footer.externalLinksAria': 'Liens externes de contact',
+    'footer.githubAria': 'Profil GitHub de Baptiste Demoulin',
+    'footer.linkedinAria': 'Profil LinkedIn de Baptiste Demoulin',
+    'footer.emailAria': 'Envoyer un e-mail à Baptiste Demoulin',
     'notFound.title': 'Page non trouvée (404)',
     'notFound.description':
       'La page ou la note technique demandée n’existe pas ou a été déplacée.',
@@ -139,19 +152,22 @@ export const ui = {
     // Navigation
     'nav.home': 'Home',
     'nav.projects': 'Projects',
-    'nav.cv': 'Resume / CV',
+    'nav.cv': 'Resume',
     'nav.contact': 'Contact',
     'nav.skipToContent': 'Skip to main content',
     'nav.menu': 'Menu',
     'nav.close': 'Close',
+    'nav.mainAria': 'Main navigation',
+    'nav.langSwitchAria': 'Language selector',
 
     // Actions & Buttons
     'action.viewProjects': 'Explore Projects',
-    'action.viewCv': 'View Resume / CV',
+    'action.viewCv': 'View Resume',
     'action.downloadCv': 'Download Resume (PDF)',
     'action.downloadCvShort': 'Download Resume (PDF)',
     'action.copyEmail': 'Copy email address',
     'action.emailCopied': 'Email address copied!',
+    'action.sendEmailTo': 'Send an email to',
     'action.backToProjects': '← Back to all projects',
     'action.allCategories': 'All projects',
     'action.viewDetails': 'View technical spec',
@@ -160,6 +176,9 @@ export const ui = {
 
     // Home Page
     'home.heroBadge': 'Upcoming Internship — Automation Engineer • Early 2028',
+    'home.hero.bioBeforeLink':
+      'I enjoy bridging the gap between software and hardware, especially when it comes to mobile robotics and machine learning. Trained between ECAM Brussels and Université Laval, I am currently looking for an internship in North America starting early 2028. If you want to see what I build outside of class, check out my ',
+    'home.hero.bioLinkText': 'personal projects',
     'home.hero.institution': 'Institution:',
     'home.hero.institutionVal': 'ECAM Brussels',
     'home.hero.availability': 'Availability:',
@@ -180,8 +199,10 @@ export const ui = {
     'home.viewAllProjects': 'View all engineering projects',
     'home.ctaQuestion': 'An engineering challenge or internship opening?',
     'home.ctaContactBtn': 'Go to contact page',
+    'home.ctaLinkedinBtn': 'LinkedIn Profile',
 
     // Projects Page
+    'projects.eyebrow': 'Engineering Projects',
     'projects.title': 'Engineering Projects & Technical Logbook',
     'projects.subtitle':
       'Rigorous documentation of automation systems, electromechanics, robotics, and CAD design.',
@@ -204,11 +225,12 @@ export const ui = {
       'The engineering case studies and technical documentation (automation, embedded systems, robotics, and CAD) are currently being finalized and will be published soon.',
     'projects.wip.note':
       'In the meantime, feel free to review my academic background and industrial experience, or explore my repositories on GitHub.',
-    'projects.wip.ctaCv': 'View Resume / CV',
+    'projects.wip.ctaCv': 'View Resume',
     'projects.wip.ctaGithub': 'View GitHub Profile',
     'projects.wip.upcomingLabel': 'Upcoming domains:',
 
     // Project Detail Page
+    'project.tagsAria': 'Technical tags',
     'project.meta.role': 'Engineering Role',
     'project.meta.date': 'Timeline',
     'project.meta.status': 'Project Status',
@@ -256,6 +278,10 @@ export const ui = {
     // Footer & 404
     'footer.role': 'Industrial Automation Engineer',
     'footer.rights': 'All rights reserved.',
+    'footer.externalLinksAria': 'External contact links',
+    'footer.githubAria': 'Baptiste Demoulin GitHub profile',
+    'footer.linkedinAria': 'Baptiste Demoulin LinkedIn profile',
+    'footer.emailAria': 'Send an email to Baptiste Demoulin',
     'notFound.title': 'Page Not Found (404)',
     'notFound.description':
       'The technical resource or page you requested does not exist or has been moved.',

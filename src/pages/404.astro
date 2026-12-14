@@ -9,37 +9,37 @@ const enHomeUrl = getLocalizedPath('', 'en');
 ---
 
 <BaseLayout
-  lang="fr"
-  title="404 — Page non trouvée"
-  description="La ressource d'ingénierie demandée n'existe pas ou a été déplacée."
-  alternateUrl={enHomeUrl}
+  lang="en"
+  title="404 — Page Not Found"
+  description="The requested page or technical resource does not exist or has been moved."
+  alternateUrl={frHomeUrl}
   noindex={true}
 >
   <div class="mx-auto max-w-2xl px-4 py-24 sm:py-32 text-center">
     <span class="font-mono text-sm font-bold text-blue-700 bg-blue-50 px-3 py-1 rounded-full border border-blue-200">
-      ERREUR 404 • NOT FOUND
+      ERROR 404 • NOT FOUND
     </span>
 
     <h1 class="mt-6 text-3xl sm:text-4xl font-bold tracking-tight text-zinc-900">
-      Page ou ressource introuvable
+      Page or resource not found
     </h1>
 
     <p class="mt-4 text-base text-zinc-600 leading-relaxed max-w-md mx-auto">
-      La note technique ou la page demandée n’existe pas, a été renommée ou a
-      été déplacée.
+      The requested page or technical note does not exist, has been renamed, or
+      has been moved.
     </p>
 
     <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
-      <Button href={frHomeUrl} variant="primary" size="md">
-        <span>← Retour à l'accueil (FR)</span>
+      <Button href={enHomeUrl} variant="primary" size="md">
+        <span>← Back to homepage (EN)</span>
       </Button>
-      <Button href={enHomeUrl} variant="outline" size="md">
-        <span>Homepage (EN)</span>
+      <Button href={frHomeUrl} variant="outline" size="md">
+        <span>Accueil (FR)</span>
       </Button>
     </div>
 
     <div class="mt-12 pt-8 border-t border-zinc-200 text-xs font-mono text-zinc-400">
-      Contact direct : {siteConfig.contact.email}
+      Direct contact: {siteConfig.contact.email}
     </div>
   </div>
 </BaseLayout>

@@ -104,10 +104,10 @@ const cvFileName =
         <div class="space-y-2">
           {educationData.map((item) => (
             <TimelineItem
-              period={item.period}
+              period={item.period[lang]}
               title={item.degree[lang]}
               organization={item.institution}
-              location={item.location}
+              location={item.location[lang]}
               honors={item.honors ? item.honors[lang] : undefined}
               description={item.description[lang]}
             />
@@ -147,10 +147,14 @@ const cvFileName =
         <div class="space-y-4">
           {experienceData.map((item) => (
             <TimelineItem
-              period={item.period}
+              period={item.period[lang]}
               title={item.role[lang]}
-              organization={item.company}
-              location={item.location}
+              organization={
+                typeof item.company === 'string'
+                  ? item.company
+                  : item.company[lang]
+              }
+              location={item.location[lang]}
               description={item.description[lang]}
             />
           ))}

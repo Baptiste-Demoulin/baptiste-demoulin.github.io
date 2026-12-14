@@ -16,10 +16,10 @@ export default defineConfig({
   site: 'https://baptiste-demoulin.github.io',
   base: '/',
 
-  // Internationalisation native Astro (FR / EN)
+  // Internationalisation native Astro (EN par défaut / FR)
   i18n: {
-    defaultLocale: 'fr',
-    locales: ['fr', 'en'],
+    defaultLocale: 'en',
+    locales: ['en', 'fr'],
     routing: {
       prefixDefaultLocale: true,
       redirectToDefaultLocale: false,
@@ -30,10 +30,10 @@ export default defineConfig({
     sitemap({
       filter: (page) => page !== 'https://baptiste-demoulin.github.io/',
       i18n: {
-        defaultLocale: 'fr',
+        defaultLocale: 'en',
         locales: {
-          fr: 'fr-FR',
           en: 'en-US',
+          fr: 'fr-FR',
         },
       },
     }),

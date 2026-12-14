@@ -55,8 +55,8 @@ export const siteConfig: SiteConfig = {
     en: "Master's Student in Industrial Engineering — Automation",
   },
   headline: {
-    fr: 'Futur ingénieur industriel spécialisé en automatisation et électromécanique. Passionné par la régulation des processus, le contrôle-commande et le prototypage concret.',
-    en: 'Future industrial engineer specializing in automation and electromechanics. Passionate about process regulation, industrial control systems, and hands-on prototyping.',
+    fr: "J'aime faire le pont entre le code et le matériel, surtout quand il s'agit de robotique mobile et de machine learning. Formé entre l'ECAM Bruxelles et l'Université Laval, je cherche aujourd'hui un stage en Amérique du Nord pour début 2028.",
+    en: 'I enjoy bridging the gap between software and hardware, especially when it comes to mobile robotics and machine learning. Trained between ECAM Brussels and Université Laval, I am currently looking for an internship in North America starting early 2028.',
   },
   availability: {
     status: 'soon',

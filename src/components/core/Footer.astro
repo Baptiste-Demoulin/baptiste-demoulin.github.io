@@ -1,12 +1,14 @@
 ---
 import type { Lang } from '../../i18n/ui';
+import { useTranslations } from '../../i18n/utils';
 import { siteConfig } from '../../data/siteConfig';
 
 interface Props {
   lang: Lang;
 }
 
-const { lang: _lang } = Astro.props;
+const { lang } = Astro.props;
+const t = useTranslations(lang);
 const currentYear = new Date().getFullYear();
 ---
 
@@ -21,7 +23,7 @@ const currentYear = new Date().getFullYear();
     <div
       class="flex items-center gap-2"
       role="navigation"
-      aria-label="Liens externes de contact"
+      aria-label={t('footer.externalLinksAria')}
     >
       <!-- Bouton GitHub -->
       <a
@@ -29,7 +31,7 @@ const currentYear = new Date().getFullYear();
         target="_blank"
         rel="noopener noreferrer"
         class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-zinc-200 bg-zinc-50 hover:bg-zinc-100 hover:text-zinc-900 text-xs font-mono text-zinc-700 transition-colors shadow-2xs"
-        aria-label="Profil GitHub de Baptiste Demoulin"
+        aria-label={t('footer.githubAria')}
       >
         <svg
           class="w-3.5 h-3.5 text-zinc-600"
@@ -52,7 +54,7 @@ const currentYear = new Date().getFullYear();
         target="_blank"
         rel="noopener noreferrer"
         class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-zinc-200 bg-zinc-50 hover:bg-zinc-100 hover:text-zinc-900 text-xs font-mono text-zinc-700 transition-colors shadow-2xs"
-        aria-label="Profil LinkedIn de Baptiste Demoulin"
+        aria-label={t('footer.linkedinAria')}
       >
         <svg
           class="w-3.5 h-3.5 text-[#0A66C2]"
@@ -69,7 +71,7 @@ const currentYear = new Date().getFullYear();
       <a
         href={`mailto:${siteConfig.contact.email}`}
         class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-zinc-200 bg-zinc-50 hover:bg-zinc-100 hover:text-zinc-900 text-xs font-mono text-zinc-700 transition-colors shadow-2xs"
-        aria-label="Envoyer un e-mail à Baptiste Demoulin"
+        aria-label={t('footer.emailAria')}
       >
         <svg
           class="w-3.5 h-3.5 text-zinc-600"

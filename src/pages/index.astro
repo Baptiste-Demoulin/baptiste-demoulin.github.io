@@ -1,61 +1,65 @@
 ---
-// Redirection racine vers la version française par défaut (/fr/)
+// Redirection racine vers la version anglaise par défaut (/en/), avec détection de la langue du navigateur
 import { getLocalizedPath } from '../i18n/utils';
 
 const frUrl = getLocalizedPath('', 'fr');
 const enUrl = getLocalizedPath('', 'en');
-const canonicalFr = new URL(
-  frUrl,
+const canonicalEn = new URL(
+  enUrl,
   Astro.site || 'https://baptiste-demoulin.github.io'
 ).href;
 ---
 
 <!doctype html>
-<html lang="fr">
+<html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Baptiste Demoulin — Ingénieur Industriel (Automatisation)</title>
+    <title>Baptiste Demoulin — Industrial Engineer (Automation)</title>
     <meta
       name="description"
-      content="Portfolio et CV de Baptiste Demoulin, futur ingénieur en automatisation et électromécanique."
+      content="Portfolio and resume of Baptiste Demoulin, industrial engineering student specializing in automation, robotics, and machine learning."
     />
-    <link rel="canonical" href={canonicalFr} />
-    <meta http-equiv="refresh" content={`0;url=${frUrl}`} />
+    <link rel="canonical" href={canonicalEn} />
+    <meta http-equiv="refresh" content={`0;url=${enUrl}`} />
     <script is:inline define:vars={{ frUrl, enUrl }}>
-      // Détection de langue douce côté client
+      // Détection automatique de la langue du navigateur (EN par défaut, FR si navigateur francophone)
       try {
-        const userLang = navigator.language || navigator.userLanguage || '';
-        if (userLang.startsWith('en')) {
-          window.location.replace(enUrl);
-        } else {
+        const langs =
+          Array.isArray(navigator.languages) && navigator.languages.length > 0
+            ? navigator.languages
+            : [navigator.language || navigator.userLanguage || ''];
+        const preferredLang = (langs[0] || '').toLowerCase();
+        if (preferredLang.startsWith('fr')) {
           window.location.replace(frUrl);
+        } else {
+          window.location.replace(enUrl);
         }
       } catch (e) {
-        window.location.replace(frUrl);
+        window.location.replace(enUrl);
       }
     </script>
   </head>
   <body style="font-family: system-ui, sans-serif; display: flex; align-items: center; justify-content: center; min-height: 100vh; margin: 0; background: #fafafa; color: #111827;">
     <div style="text-align: center; padding: 2rem;">
       <h1 style="font-size: 1.25rem; font-weight: 600; margin-bottom: 0.5rem;">
-        Redirection en cours...
+        Redirecting...
       </h1>
       <p style="font-size: 0.875rem; color: #4b5563; margin-bottom: 1rem;">
-        Si vous n'êtes pas redirigé automatiquement :
+        If you are not redirected automatically:
       </p>
       <div style="display: flex; gap: 1rem; justify-content: center;">
-        <a
-          href={frUrl}
-          style="color: #1d4ed8; text-decoration: underline; font-weight: 500;"
-        >
-          Version Française (FR)
-        </a>
         <a
           href={enUrl}
           style="color: #1d4ed8; text-decoration: underline; font-weight: 500;"
         >
           English Version (EN)
+        </a>
+        <a
+          href={frUrl}
+          style="color: #1d4ed8; text-decoration: underline; font-weight: 500;"
+        >
+          Version Française (FR)
         </a>
       </div>
     </div>
